@@ -1,0 +1,10 @@
+{
+  "name": "Ronin: Last Dawn",
+  "short_name": "Ronin",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#141922",
+  "theme_color": "#141922",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
