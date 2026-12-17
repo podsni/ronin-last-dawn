@@ -2,7 +2,7 @@
 
 > One blade. Endless darkness. Survive until dawn.
 
-Prototipe web **action roguelite / survivor-like** bertema samurai dark fantasy, dibangun dari [Game Design Document](docs/GDD.md) (v0.1). Main langsung di browser HP (portrait 9:16) atau desktop.
+Game web **action roguelite / hack-and-slash survivor** bertema samurai dark fantasy, dibangun dari [Game Design Document](docs/GDD.md). Dirancang untuk HP portrait (iPhone Safari) dan juga jalan di desktop.
 
 **Main:** https://ronin-last-dawn.vercel.app
 
@@ -10,35 +10,50 @@ Prototipe web **action roguelite / survivor-like** bertema samurai dark fantasy,
 
 | | Mobile (sentuh) | Desktop |
 |---|---|---|
-| Bergerak | Sentuh & geser di mana saja (floating joystick) | WASD / tombol panah |
-| Serang | Otomatis — katana menebas musuh terdekat dalam jangkauan | Otomatis |
-| Zanshin | Tombol **ZANSHIN** kanan bawah (saat fokus 100%) | Spasi / J / K / Shift |
-| Pause | Tombol ❚❚ kanan atas | Esc / P |
+| Bergerak | Sentuh & geser di mana saja (floating joystick) | WASD / panah |
+| Serang | Otomatis: kombo 3 tebasan + finisher ke musuh terdekat | Otomatis |
+| Dash / hindar | Tombol **DASH** (i-frame, menebas musuh yang dilewati) | Shift / K / L |
+| Zanshin | Tombol **ZANSHIN** (saat fokus 100%): tangkis + counter | Spasi / J |
+| Pause | Tombol ❚❚ | Esc / P |
 | Pilih upgrade | Ketuk kartu | 1 / 2 / 3 |
 
-## Yang sudah ada (scope MVP GDD)
+## Fitur v2
 
-- **Akira** — HP 100, damage 20, interval 0,8 dtk, jangkauan 2,2, tebasan sektor 100°, maks 5 target, kecepatan 4,5, crit 5% ×1,5, i-frame 0,5 dtk.
-- **Zanshin** — meter fokus 0–100 (+2 per kill, +12 per menghindar serangan bertelegraph tepat waktu, jeda 1 dtk). Saat penuh: jendela tangkis 0,35 dtk → counter area 250%, atau tebasan area 125% jika tidak ada serangan. Telegraph **emas berkedip** = bisa ditangkis, **merah** = wajib dihindari.
-- **4 musuh MVP** — Cursed Ashigaru, Hungry Spirit, Corrupted Archer (proyektil bertelegraph), Armored Oni (hentakan area) + **elite** di menit 3, 5, 7.
-- **Enemy director** — budget spawn per detik sesuai fase (1 / 2 / 3 / 4,5 / 6 / 0,5), biaya Ashigaru 1, Spirit 1, Archer 3, Oni 6, spawn di luar layar, cap 150 musuh aktif.
-- **Misi 10 menit** di *Fallen Sakura Village*, 6 fase (The Awakening → Oni General).
-- **Boss Oni General — The Broken Warlord** di menit 9: HP 2.500, 3 fase (tebasan frontal + hentakan; area meluas + maks 4 minion; serangan berantai), recovery terlihat. Menang jika boss mati dan timer mencapai 10:00; batas akhir menit 12.
-- **XP & level** — `XP_required = round(6 + 3(L-1) + 0.35(L-1)²)`, XP sisa dipertahankan, level-up beruntun diantre, simulasi berhenti saat memilih.
-- **6 teknik** (Crescent Slash, Wind Blade, Spirit Kunai, Sakura Storm, Thunder Draw, Iron Resolve), **5 pasif** (Focus, Swift Step, Spirit Magnet, Vitality, Precision), maks 4 slot teknik aktif, level maks 5, **evolusi Moon Severance** (Crescent Slash Lv5 + Focus Lv3 + elite dikalahkan). Pool berbobot dengan seed run; pengisi "Onigiri Roh"/"Kantong Koin" bila pilihan < 3.
-- **Dojo** (Spirit Coin) — Body Training, Sword Training, Footwork, Meditation; biaya `50 × level²`. Reward run `floor(kill/5) + 50 (menang) + 100 (clear pertama)`, diklaim sekali per run ID.
-- **Save lokal** (localStorage): koin, dojo, rekor (bertahan terlama, kill, level, jumlah fajar), pengaturan.
-- **UI**: layar judul, HUD (HP, XP, level, timer menuju fajar, fase, kill, fokus, HP boss), pause, kartu upgrade gulungan kertas, layar hasil, pengaturan (suara, getaran, efek kilatan rendah, UI besar).
-- **Visual & audio prosedural** — low-poly dari primitive Three.js, kabut, cahaya bulan, kelopak sakura, torii, transisi langit indigo → emas saat fajar; SFX & ambience WebAudio. Tanpa aset pihak ketiga.
-- **Performa** — InstancedMesh per tipe musuh/proyektil/XP, object pooling, spatial hash grid untuk query, fixed timestep 60 Hz, cap musuh 150, pixel ratio dibatasi.
-
-## Belum ada (di luar MVP / roadmap GDD)
-
-Aliran Api & Bayangan, Shadow Ninja & Tengu Guardian, bab 2–6, perlengkapan, evolusi selain Moon Severance, tutorial interaktif penuh (sekarang berupa petunjuk singkat), cerita/dialog, cloud save, analytics, monetisasi.
+- **2 pendekar**:
+  - **Bangun 岩**: ōdachi berat, HP 125, tebasan lebar. Finisher *Tebasan Gunung* (hantaman + gelombang kejut). Jurus khas *Gempa Bumi*.
+  - **Asyaa 風**: dua wakizashi, HP 100, serangan kilat, crit tinggi, dash cepat. Finisher *Tarian Angin* (putaran 360°). Jurus khas *Lingkar Bilah* (bilah roh mengitari).
+  - Model low-poly berartikulasi (pinggul, kaki, lengan atas/bawah, kepala, senjata), animasi idle/lari/kombo/dash/terluka, serta jubah/syal/rambut yang berayun.
+- **Hack and slash**:
+  - Jejak pedang 3D (ribbon aditif), kombo 3 hit dengan animasi yang sinkron dengan hit.
+  - Hit-stop, getar kamera, knockback, reaksi kena pukul, kilatan & percikan, angka damage.
+  - Musuh mati larut menjadi kabut roh.
+  - Counter combo dan kill streak (*Tebasan Beruntun!*, *Badai Pedang!*, *Hyakunin-giri!* …).
+- **Map tanpa batas**: dunia di-generate per chunk 16×16 secara deterministik dan di-recycle saat bergerak. Ground, prop (InstancedMesh) dan collider ikut dibuat ulang. Musuh yang tertinggal jauh di-recycle.
+- **4 bioma** (pilih di layar Mode & Map). Masing-masing punya palet, kabut, prop, tanah dan partikel sendiri:
+  - **Fallen Sakura Village**: pohon sakura, rumah terbakar, lentera, torii, kelopak.
+  - **Bamboo Forest**: rumpun bambu, kuil kecil, pakis, kunang-kunang.
+  - **Snowy Mountain Shrine**: pinus bersalju, torii merah, jizo, kristal es, salju turun.
+  - **Burning Castle**: menara kastil, tembok runtuh, retakan lava, bara naik.
+- **Minimap** bundar: pemain (arah hadap), musuh, elite & boss (menempel di tepi bila di luar jangkauan), onigiri, orb besar, rintangan.
+- **Mode**:
+  - **Misi** (10 menit, kalahkan Oni General, raih fajar).
+  - **Arcade** tanpa batas waktu: spawn, HP & damage musuh terus naik, elite tiap 70 dtk, Oni General kembali tiap 4 menit (lebih kuat). Ada skor (kill × bonus combo, elite, boss, waktu), rekor skor & waktu.
+- **Musuh baru**:
+  - **Shadow Ninja**: garis emas, lalu dash kilat. Bisa ditangkis.
+  - **Tengu Guardian**: hembusan angin merah lebar. Wajib dihindari.
+- **Grafis**: tone mapping ACES, shadow map (directional light mengikuti pemain), cahaya hemisfer + cahaya pribadi pendekar, bloom (kualitas Tinggi), partikel instanced (percikan, debu, kabut, bara), partikel ambient per bioma.
+- **Kualitas adaptif**: Auto (default; turun level otomatis jika FPS < 40) / Rendah / Sedang / Tinggi. Mengatur pixel ratio, bayangan, bloom dan jumlah partikel.
+- **Pencapaian** (9), **rekor** per mode & per pendekar, **Dojo** (dipakai kedua pendekar), getaran (Android), pause yang menampilkan build.
+- Tetap ada dari v1: Zanshin (tangkis/counter), 6 teknik + 5 pasif + evolusi Moon Severance, enemy director per fase, boss 3 fase, save lokal.
 
 ## Catatan tuning
 
-Angka GDD dipakai apa adanya. Nilai yang tidak disebut GDD ditandai `TUNING` di [`src/data.ts`](src/data.ts) / [`src/game.ts`](src/game.ts): kecepatan musuh, ancang-ancang serangan kontak (0,4–0,7 dtk), skala HP musuh +8%/menit, maks 2 pemanah membidik bersamaan, onigiri heal 25 HP (1,2% per kill, pasti dari elite), radius pickup 2,3. Semua masih perlu playtest.
+Nilai di luar GDD ditandai `TUNING` di [`src/data.ts`](src/data.ts) / [`src/game.ts`](src/game.ts). Setelah v2 (diuji dengan bot simulasi; pemain yang bergerak & menghindar bisa menang Misi dengan kedua pendekar, berdiri diam kalah di ±3 menit):
+
+- Onigiri: drop 2% per kill dan pasti dari elite. Naik level memulihkan 8 HP.
+- Pemanah: bidikan 0,7 dtk, panah 6,5 u/dtk, jeda tembak 4–5,5 dtk, mundur lebih lambat. Maks 2 penembak membidik bersamaan.
+- Ninja: ancang-ancang 0,7 dtk. Hembusan tengu 80% damage.
+- Arcade: budget spawn `min(9, 1 + t/60)`, HP musuh `1 + 0,12·menit + 0,25·(t/300)²`, damage +5%/menit.
 
 ## Pengembangan
 
@@ -48,14 +63,15 @@ npm run dev      # http://localhost:5173
 npm run build    # type-check + build ke dist/
 ```
 
-Stack: Vite + TypeScript + Three.js. Deploy: Vercel (preset Vite).
+Stack: Vite + TypeScript + Three.js (semua model, efek & audio prosedural, tanpa aset pihak ketiga). Deploy: Vercel (preset Vite, auto-deploy dari `main`).
+
+Struktur: `src/data.ts` (angka & konten) · `game.ts` (simulasi) · `rig.ts` (model & animasi) · `world.ts` (chunk, bioma, cahaya) · `fx.ts` (jejak pedang, partikel) · `main.ts` (UI, input, kualitas) · `audio.ts` · `save.ts`.
 
 ### Uji otomatis (opsional)
 
-`tools/smoke.mjs` (main 20 detik di viewport 390×844 + screenshot) dan `tools/sim.mjs` (simulasi balancing headless dengan bot) memakai `playwright-core` + Chrome lokal:
-
 ```bash
 npm run build && npx vite preview --port 4173 &
-npm i -D playwright-core && node tools/smoke.mjs http://localhost:4173/ ./shots
-node tools/sim.mjs fight,kite
+npm i -D playwright-core
+node tools/smoke.mjs http://localhost:4173/ ./shots 12000 high   # semua layar, 2 pendekar × 2 mode × 4 bioma
+node tools/sim.mjs asyaa story fight                             # simulasi balancing headless
 ```

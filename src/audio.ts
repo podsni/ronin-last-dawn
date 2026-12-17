@@ -119,6 +119,17 @@ class Sound {
   }
   defeat(): void { [392, 311.13, 293.66, 196].forEach((f, i) => this.tone(f, 1.1, 'triangle', 0.1, 0, i * 0.28)); this.tone(73, 2.5, 'sine', 0.25); }
 
+
+  swing(step: number, heavy: boolean): void {
+    if (!this.gate('swing', 50)) return;
+    const f = heavy ? 900 : 1700;
+    this.noise(heavy ? 0.22 : 0.13, heavy ? 0.36 : 0.28, f, 1.2, 'bandpass', f * (step === 2 ? 4.5 : 3.2));
+    if (step === 2) this.noise(0.3, 0.2, 500, 0.8, 'bandpass', 2600, 0.04);
+  }
+  impact(heavy: boolean): void { if (!this.gate('impact', 40)) return; this.tone(heavy ? 95 : 150, heavy ? 0.22 : 0.1, 'sine', heavy ? 0.32 : 0.14, 45); this.noise(0.08, heavy ? 0.25 : 0.12, 2400, 1, 'bandpass'); }
+  dash(): void { this.noise(0.2, 0.22, 600, 0.9, 'bandpass', 3000); this.tone(300, 0.15, 'sine', 0.06, 700); }
+  streak(): void { [392, 523.25, 659.25].forEach((f, i) => this.tone(f, 0.25, 'square', 0.04, 0, i * 0.05)); this.tone(98, 0.4, 'sine', 0.2, 50); }
+
   private startAmbient(): void {
     const c = this.ctx; const buf = this.noiseBuf; const out = this.musicBus;
     if (!c || !buf || !out || this.ambientOn) return;
