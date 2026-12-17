@@ -24,9 +24,9 @@ Prototipe web **action roguelite / survivor-like** bertema samurai dark fantasy,
 - **Enemy director** — budget spawn per detik sesuai fase (1 / 2 / 3 / 4,5 / 6 / 0,5), biaya Ashigaru 1, Spirit 1, Archer 3, Oni 6, spawn di luar layar, cap 150 musuh aktif.
 - **Misi 10 menit** di *Fallen Sakura Village*, 6 fase (The Awakening → Oni General).
 - **Boss Oni General — The Broken Warlord** di menit 9: HP 2.500, 3 fase (tebasan frontal + hentakan; area meluas + maks 4 minion; serangan berantai), recovery terlihat. Menang jika boss mati dan timer mencapai 10:00; batas akhir menit 12.
-- **XP & level** — \`XP_required = round(6 + 3(L-1) + 0.35(L-1)²)\`, XP sisa dipertahankan, level-up beruntun diantre, simulasi berhenti saat memilih.
+- **XP & level** — `XP_required = round(6 + 3(L-1) + 0.35(L-1)²)`, XP sisa dipertahankan, level-up beruntun diantre, simulasi berhenti saat memilih.
 - **6 teknik** (Crescent Slash, Wind Blade, Spirit Kunai, Sakura Storm, Thunder Draw, Iron Resolve), **5 pasif** (Focus, Swift Step, Spirit Magnet, Vitality, Precision), maks 4 slot teknik aktif, level maks 5, **evolusi Moon Severance** (Crescent Slash Lv5 + Focus Lv3 + elite dikalahkan). Pool berbobot dengan seed run; pengisi "Onigiri Roh"/"Kantong Koin" bila pilihan < 3.
-- **Dojo** (Spirit Coin) — Body Training, Sword Training, Footwork, Meditation; biaya \`50 × level²\`. Reward run \`floor(kill/5) + 50 (menang) + 100 (clear pertama)\`, diklaim sekali per run ID.
+- **Dojo** (Spirit Coin) — Body Training, Sword Training, Footwork, Meditation; biaya `50 × level²`. Reward run `floor(kill/5) + 50 (menang) + 100 (clear pertama)`, diklaim sekali per run ID.
 - **Save lokal** (localStorage): koin, dojo, rekor (bertahan terlama, kill, level, jumlah fajar), pengaturan.
 - **UI**: layar judul, HUD (HP, XP, level, timer menuju fajar, fase, kill, fokus, HP boss), pause, kartu upgrade gulungan kertas, layar hasil, pengaturan (suara, getaran, efek kilatan rendah, UI besar).
 - **Visual & audio prosedural** — low-poly dari primitive Three.js, kabut, cahaya bulan, kelopak sakura, torii, transisi langit indigo → emas saat fajar; SFX & ambience WebAudio. Tanpa aset pihak ketiga.
@@ -38,14 +38,24 @@ Aliran Api & Bayangan, Shadow Ninja & Tengu Guardian, bab 2–6, perlengkapan, e
 
 ## Catatan tuning
 
-Angka GDD dipakai apa adanya. Nilai yang tidak disebut GDD ditandai \`TUNING\` di [\`src/data.ts\`](src/data.ts) / [\`src/game.ts\`](src/game.ts): kecepatan musuh, ancang-ancang serangan kontak (0,4–0,7 dtk), skala HP musuh +8%/menit, maks 2 pemanah membidik bersamaan, onigiri heal 25 HP (1,2% per kill, pasti dari elite), radius pickup 2,3. Semua masih perlu playtest.
+Angka GDD dipakai apa adanya. Nilai yang tidak disebut GDD ditandai `TUNING` di [`src/data.ts`](src/data.ts) / [`src/game.ts`](src/game.ts): kecepatan musuh, ancang-ancang serangan kontak (0,4–0,7 dtk), skala HP musuh +8%/menit, maks 2 pemanah membidik bersamaan, onigiri heal 25 HP (1,2% per kill, pasti dari elite), radius pickup 2,3. Semua masih perlu playtest.
 
 ## Pengembangan
 
-\`\`\`bash
+```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # type-check + build ke dist/
-\`\`\`
+```
 
 Stack: Vite + TypeScript + Three.js. Deploy: Vercel (preset Vite).
+
+### Uji otomatis (opsional)
+
+`tools/smoke.mjs` (main 20 detik di viewport 390×844 + screenshot) dan `tools/sim.mjs` (simulasi balancing headless dengan bot) memakai `playwright-core` + Chrome lokal:
+
+```bash
+npm run build && npx vite preview --port 4173 &
+npm i -D playwright-core && node tools/smoke.mjs http://localhost:4173/ ./shots
+node tools/sim.mjs fight,kite
+```
